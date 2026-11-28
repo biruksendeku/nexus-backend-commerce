@@ -178,9 +178,9 @@ CLOUDINARY_API_KEY=your_api_key
 CLOUDINARY_API_SECRET=your_api_secret
 CLOUDINARY_FOLDER_NAME=my-folder
 
-# Email (Gmail example)
-EMAIL_USER=yourcompany@gmail.com
-EMAIL_PASS=your_16_digit_app_password
+# Email (SendGrid)
+SENDGRID_API_KEY=your_sendgrid_api_key
+NOREPLY_EMAIL=noreply@yourcompany.com
 
 # Company Info
 YOUR_COMPANY_ADDRESS=1 Corporate Drive, Suite 200, Anytown, ST 12345
@@ -213,11 +213,11 @@ YOUR_COMPANY_ADDRESS=1 Corporate Drive, Suite 200, Anytown, ST 12345
 · API Key → CLOUDINARY_API_KEY
 · API Secret → CLOUDINARY_API_SECRET
 
-📧 Gmail (for Nodemailer)
+📧 SendGrid
 
-· Enable 2‑factor authentication on your Google account
-· Generate an App Password
-· Use your email as EMAIL_USER and the app password as EMAIL_PASS
+· Create a SendGrid API key with permission to send mail
+· Set it as SENDGRID_API_KEY
+· Verify the sender address in SendGrid and set it as NOREPLY_EMAIL
 
 ---
 
