@@ -7,7 +7,7 @@ const { NOREPLY_EMAIL } = process.env;
  * Delivers a single email using the configured transactional sender.
  * @param {{ to: string, subject: string, body: string }} payload
  */
-exports.emailAdapter = async (payload) => {
+const emailAdapter = async (payload) => {
   return sgMail.send({
     to: payload.to,
     from: NOREPLY_EMAIL,
@@ -15,3 +15,5 @@ exports.emailAdapter = async (payload) => {
     html: payload.body,
   });
 };
+
+module.exports = emailAdapter;
