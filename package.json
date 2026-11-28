@@ -12,6 +12,7 @@
     "test": "mocha src/test/test.js --exit --timeout 10000"
   },
   "dependencies": {
+    "@sendgrid/mail": "^8.1.6",
     "axios": "^1.15.2",
     "bcryptjs": "^3.0.3",
     "cloudinary": "^2.10.0",
