@@ -20,12 +20,6 @@ const {
 async function sendVerificationEmail(email, token, userName) {
   const verificationUrl = `${process.env.BASE_URL}/api/verify/email/${token}`;
 
-  //   await transporter.sendMail({
-  //     from: process.env.EMAIL_USER,
-  //     to: email.toLowerCase(),
-  //     subject: "Verify Your Email",
-  //     html: verificationEmailTemplate(verificationUrl),
-  //   });
   await emailAdapter({
     to: email.toLowerCase(),
     subject: "Verify Your Email",

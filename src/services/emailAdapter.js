@@ -1,5 +1,5 @@
 // Thin adapter that sends an email payload through the SendGrid client.
-const sgMail = require("../../config/sendgrid");
+const sgMail = require("../config/email/sendgrid");
 
 const { NOREPLY_EMAIL } = process.env;
 
