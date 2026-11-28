@@ -1,5 +1,5 @@
 // import packages
-const transporter = require("../config/email/nodemailer");
+const emailAdapter = require("./emailAdapter");
 
 const {
   verificationEmailTemplate,
@@ -20,11 +20,16 @@ const {
 async function sendVerificationEmail(email, token, userName) {
   const verificationUrl = `${process.env.BASE_URL}/api/verify/email/${token}`;
 
-  await transporter.sendMail({
-    from: process.env.EMAIL_USER,
+  //   await transporter.sendMail({
+  //     from: process.env.EMAIL_USER,
+  //     to: email.toLowerCase(),
+  //     subject: "Verify Your Email",
+  //     html: verificationEmailTemplate(verificationUrl),
+  //   });
+  await emailAdapter({
     to: email.toLowerCase(),
     subject: "Verify Your Email",
-    html: verificationEmailTemplate(verificationUrl),
+    body: verificationEmailTemplate(verificationUrl),
   });
 }
 
@@ -32,11 +37,10 @@ async function sendVerificationEmail(email, token, userName) {
 // * email when user resets password successfully
 */
 async function resetSuccessEmail(email, userName) {
-  await transporter.sendMail({
-    from: process.env.EMAIL_USER,
+  await emailAdapter({
     to: email.toLowerCase(),
     subject: "Password Reset Success",
-    html: resetSuccessTemplate(userName),
+    body: resetSuccessTemplate(userName),
   });
 }
 
@@ -47,11 +51,10 @@ async function resetSuccessEmail(email, userName) {
 async function resetApprovalEmail(email, token, deviceInfo, userName) {
   const resetLink = `${process.env.BASE_URL}/password/reset/${token}`;
 
-  await transporter.sendMail({
-    from: process.env.EMAIL_USER,
+  await emailAdapter({
     to: email.toLowerCase(),
     subject: "Password Reset Request",
-    html: resetApprovalTemplate(resetLink, deviceInfo, userName),
+    body: resetApprovalTemplate(resetLink, deviceInfo, userName),
   });
 }
 
@@ -60,11 +63,10 @@ async function resetApprovalEmail(email, token, deviceInfo, userName) {
 */
 
 async function passwordAddedEmail(email, name) {
-  await transporter.sendMail({
-    from: process.env.EMAIL_USER,
+  await emailAdapter({
     to: email.toLowerCase(),
     subject: "Password Added Successfully",
-    html: passwordAddedTemplate(name),
+    body: passwordAddedTemplate(name),
   });
 }
 
@@ -73,11 +75,10 @@ async function passwordAddedEmail(email, name) {
 */
 
 async function accountDeletedEmail(email, name) {
-  await transporter.sendMail({
-    from: process.env.EMAIL_USER,
+  await emailAdapter({
     to: email.toLowerCase(),
     subject: "Account Deleted",
-    html: accountDeletedTemplate(name),
+    body: accountDeletedTemplate(name),
   });
 }
 
@@ -86,11 +87,10 @@ async function accountDeletedEmail(email, name) {
 */
 
 async function passwordChangedEmail(email, userName, deviceInfo) {
-  await transporter.sendMail({
-    from: process.env.EMAIL_USER,
+  await emailAdapter({
     to: email.toLowerCase(),
     subject: "Password Changed Successfully",
-    html: passwordChangedTemplate(userName, deviceInfo),
+    body: passwordChangedTemplate(userName, deviceInfo),
   });
 }
 
@@ -98,11 +98,10 @@ async function passwordChangedEmail(email, userName, deviceInfo) {
  * send order confirmation email
  */
 async function sendOrderConfirmation(order) {
-  await transporter.sendMail({
-    from: process.env.EMAIL_USER,
-    to: order.user.email.toLowerCase(), // populating user
+  await emailAdapter({
+    to: order.user.email.toLowerCase(),
     subject: `Order Confirmed - #${order._id.toString().slice(-8).toUpperCase()}`,
-    html: orderConfirmationTemplate(order),
+    body: orderConfirmationTemplate(order),
   });
 }
 
@@ -110,11 +109,10 @@ async function sendOrderConfirmation(order) {
  * send payment failed email
  */
 async function sendPaymentFailed(order) {
-  await transporter.sendMail({
-    from: process.env.EMAIL_USER,
+  await emailAdapter({
     to: order.user.email.toLowerCase(),
     subject: `Payment Failed - Order #${order._id.toString().slice(-8).toUpperCase()}`,
-    html: paymentFailedTemplate(order),
+    body: paymentFailedTemplate(order),
   });
 }
 
@@ -122,11 +120,10 @@ async function sendPaymentFailed(order) {
  * send refund confirmation email
  */
 async function sendRefundEmail(order) {
-  await transporter.sendMail({
-    from: process.env.EMAIL_USER,
+  await emailAdapter({
     to: order.user.email.toLowerCase(),
     subject: `Refund Processed - Order #${order._id.toString().slice(-8).toUpperCase()}`,
-    html: refundTemplate(order),
+    body: refundTemplate(order),
   });
 }
 
